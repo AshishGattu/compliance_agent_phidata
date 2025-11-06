@@ -1,0 +1,34 @@
+# Core PhiData and AI dependencies
+phidata>=2.5.0
+groq>=0.8.0
+openai>=1.30.0
+
+# Vector database
+qdrant-client>=1.7.0
+
+# Document processing
+pypdf>=4.0.0
+pdfplumber>=0.10.0
+
+# Embeddings and chunking dependencies
+numpy>=1.24.0
+tiktoken>=0.5.0
+sentence-transformers>=2.2.0
+transformers>=4.30.0
+torch>=2.0.0
+
+# Data models and utilities
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+
+# Development and testing
+rich>=13.0.0
+typer>=0.9.0
+
+# Database and storage
+sqlalchemy>=2.0.0
+
+pymongo>=4.6.0
+
+# HTTP requests
+requests>=2.31.0

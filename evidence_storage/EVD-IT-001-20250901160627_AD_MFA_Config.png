@@ -1,0 +1,6 @@
+[System Configuration Screenshot]
+Active Directory Settings:
+- MFA Enabled: Yes
+- Required for Admin Accounts: Yes
+- Authentication Methods: SMS, App, Hardware Token
+- Policy Applied: All Privileged Users

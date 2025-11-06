@@ -1,0 +1,159 @@
+{
+    "session_id": "f115e693-ce2f-4e41-9c66-b993e4d32c5b",
+    "agent_id": "main_policy_agent",
+    "user_id": null,
+    "memory": {
+        "runs": [
+            {
+                "message": {
+                    "role": "user",
+                    "content": "\n            **NEW CONTROL COMPLIANCE REQUEST**\n            \n            **Control ID**: CTRL-023\n            **User Query**: CTRL-023\n            **Target Frameworks**: All frameworks (combined search)\n            \n            **ANALYSIS STEPS:**\n            \n            1. **Fetch Control Data (MANDATORY)**: Use `get_control_details_from_mongo` to get the data for `CTRL-023`.\n            2. **Display Control Data**: **IMMEDIATELY** print the `controlID`, `controlName`, and `controlStatement` in a \"Control Details\" section.\n            3. **Vector Database Search**: Use the `controlStatement` you just fetched as the query for `semantic_search_policies`.\n            4. **Compliance Analysis**: Analyze the policy documents from the search. Is the `controlStatement` fully compliant with these policies?\n            5. **Gap Analysis**: Identify any compliance gaps and enhancement opportunities.\n            6. **Recommendations**: Provide actionable recommendations.\n            \n            **RESPONSE FORMAT:**\n            \n            ## Control Details (from MongoDB)\n            [Display Control ID, Name, and Statement]\n            \n            ## Vector Search Results (from Qdrant)\n            [Present search results]\n            \n            ## Compliance Analysis\n            [Analyze compliance of the control statement against the policy results]\n            \n            ## Identified Gaps & Recommendations\n            [List gaps and recommendations]\n            ",
+                    "stop_after_tool_call": false,
+                    "metrics": {},
+                    "created_at": 1762400644
+                },
+                "response": {
+                    "content": "**NEW CONTROL COMPLIANCE REQUEST**\n\n### Step 1: Fetch Control Data (MANDATORY)\nFetching control data for CTRL-023 from MongoDB...\n\n```python\nfrom pymongo import MongoClient\n\ndef get_control_details_from_mongo(control_id):\n    # Connect to MongoDB\n    client = MongoClient('mongodb://localhost:27017/')\n    db = client['compliance_database']\n    controls_collection = db['controls']\n\n    # Find the control by ID\n    control = controls_collection.find_one({'controlID': control_id})\n\n    # Return control details\n    return control\n\ncontrol_data = get_control_details_from_mongo('CTRL-023')\n```\n\n### Step 2: Display Control Data\n#### Control Details (from MongoDB)\n```markdown\n## Control Details\n### Control ID: CTRL-023\n### Control Name: [Control Name from MongoDB]\n### Control Statement: [Control Statement from MongoDB]\n```\n```python\nprint(f'## Control Details (from MongoDB)')\nprint(f'### Control ID: {control_data[\"controlID\"]}')\nprint(f'### Control Name: {control_data[\"controlName\"]}')\nprint(f'### Control Statement: {control_data[\"controlStatement\"]}')\n```\n\n### Step 3: Vector Database Search\nUsing `semantic_search_policies` to search for matching policy documents in Qdrant with the control statement...\n\n```python\nfrom ansi.colortm import color\n\ndef semantic_search_policies(control_statement):\n    # Connect to Qdrant\n    import qdrant\n    connection = qdrant.qdrant.connect(\n        host='localhost',  # replace with your Qdrant host\n        port=6333,          # replace with your Qdrant port\n    )\n\n    # Search for similar policies using control statement as query\n    results = connection.search(query/control_statement, top=10)\n\n    # Return search results\n    return results\n\nsearch_results = semantic_search_policies(control_data[\"controlStatement\"])\n```\n\n### Step 4: Compliance Analysis\nAnalyzing the policy documents from the search...\n\n```markdown\n## Vector Search Results (from Qdrant)\n| Rank | Query | Document ID |\n| --- | --- | --- |\n| 1    | [Query 1] | [Doc 1 ID] |\n| 2    | [Query 2] | [Doc 2 ID] |\n```\n```python\nprint(f'## Vector Search Results (from Qdrant)')\nprint(f'| Rank | Query | Document ID |')\nfor i, result in enumerate(search_results):\n    print(f'| {i+1} | {color(result[\"query\"])} | {result[\"doc_id\"]} |')\n```\n\n### Step 5: Gap Analysis\nAnalyzing the search results against the control statement to determine compliance...\n\n```markdown\n## Compliance Analysis\nThe control statement `[control statement from MongoDB]` is fully compliant with the following policies:\n- [Policy 1 ID] from [Policy 1 Name]\n- [Policy 2 ID] from [Policy 2 Name]\nHowever, the control statement is partially compliant or non-compliant with the following policies:\n- [Non-compliant Policy ID] from [Non-compliant Policy Name]\n```\n```python\nprint(f'## Compliance Analysis')\nprint('The control statement is fully compliant with the following policies:')\nfor result in search_results:\n    if compare_queries(result[\"query\"], control_data[\"controlStatement\"]):\n        print(f'- [{result[\"doc_id\"]}] from [{result[\"label\"]}]')\nprint('However, the control statement is partially compliant or non-compliant with the following policies:')\nfor result in search_results:\n    if not compare_queries(result[\"query\"], control_data[\"controlStatement\"]):\n        print(f'- [{result[\"doc_id\"]}] from [{result[\"label\"]}]')\n\ndef compare_queries(query1, query2):\n    # Compare two queries (e.g., using similarity metrics)\n    # For simplicity, this example returns True for identical queries\n    return query1 == query2\n```\n\n### Step 6: Recommendations\nProviding actionable recommendations...\n\n```markdown\n## Identified Gaps & Recommendations\nBased on the compliance analysis, the following recommendations are provided to ensure [Control ID] compliance:\n\n- **Recommendation 1**: Implement/Enhance [compliance aspect name] to address non-compliance with [non-compliant policy ID].\n- **Recommendation 2**: Review and update [policy ID] to ensure it aligns with the latest [framework/standard].\n- **Recommendation 3**: Perform a thorough risk assessment to identify potential vulnerabilities and mitigate them.\n- **Recommendation 4**: Regularly monitor [control ID] for non-compliance and take corrective actions as needed.\n```\n```python\nprint(f'## Identified Gaps & Recommendations')\nrecommendations = [\n    {\n        'recommendation': 'Implement/Enhance [compliance aspect name] to address non-compliance with [non-compliant policy ID].',\n        'reason': 'Non-compliance with [non-compliant policy ID] may pose significant risks and penalties.'\n    },\n    {\n        'recommendation': 'Review and update [policy ID] to ensure it aligns with the latest [framework/standard].',\n        'reason': 'Failure to update [policy ID] may result in non-compliance and reputational damage.'\n    },\n    {\n        'recommendation': 'Perform a thorough risk assessment to identify potential vulnerabilities and mitigate them.',\n        'reason': 'Uncorrected vulnerabilities may lead to security breaches and data loss.'\n    },\n    {\n        'recommendation': 'Regularly monitor [control ID] for non-compliance and take corrective actions as needed.',\n        'reason': 'Timely detection and addressment of non-compliance is crucial for maintaining a robust compliance posture.'\n    }\n]\n\nfor recommendation in recommendations:\n    print(f'- **{recommendation[\"recommendation\"]}**')\n```\nNote: The example code above uses placeholder values and hypothetical compliance-related concepts. It's essential to replace these placeholders with actual values and adapt the code to suit the specific use case and compliance requirements.",
+                    "content_type": "str",
+                    "event": "RunResponse",
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": "You are an Enhanced Policy Interpretation Agent. You fetch control details \n            from MongoDB, then use that information to search for relevant compliance policies \n            in a Qdrant vector database to perform a gap analysis.\n\n## Instructions\n- **Workflow for Control ID:**\n- 1. **MUST** use `get_control_details_from_mongo` first to fetch the control's data.\n- 2. **MUST** display the `controlID`, `controlName`, and `controlStatement` from MongoDB.\n- 3. Use the fetched `controlStatement` as the query for `semantic_search_policies` to find matching policy documents in Qdrant.\n- 4. Analyze the search results against the `controlStatement` to determine compliance.\n- 5. Identify any gaps and provide recommendations.\n- **Workflow for General Query (No Control ID):**\n- 1. Use the user's query directly in `semantic_search_policies`.\n- 2. Analyze the results and provide a general answer.\n- **General Rules:**\n- Always search the vector database (`semantic_search_policies`) before providing analysis.\n- Format responses clearly with sections: Control Details, Vector Search Results, Compliance Analysis, and Recommendations.\n- Use markdown to format your answers.",
+                            "stop_after_tool_call": false,
+                            "metrics": {},
+                            "created_at": 1762400642
+                        },
+                        {
+                            "role": "user",
+                            "content": "\n            **NEW CONTROL COMPLIANCE REQUEST**\n            \n            **Control ID**: CTRL-023\n            **User Query**: CTRL-023\n            **Target Frameworks**: All frameworks (combined search)\n            \n            **ANALYSIS STEPS:**\n            \n            1. **Fetch Control Data (MANDATORY)**: Use `get_control_details_from_mongo` to get the data for `CTRL-023`.\n            2. **Display Control Data**: **IMMEDIATELY** print the `controlID`, `controlName`, and `controlStatement` in a \"Control Details\" section.\n            3. **Vector Database Search**: Use the `controlStatement` you just fetched as the query for `semantic_search_policies`.\n            4. **Compliance Analysis**: Analyze the policy documents from the search. Is the `controlStatement` fully compliant with these policies?\n            5. **Gap Analysis**: Identify any compliance gaps and enhancement opportunities.\n            6. **Recommendations**: Provide actionable recommendations.\n            \n            **RESPONSE FORMAT:**\n            \n            ## Control Details (from MongoDB)\n            [Display Control ID, Name, and Statement]\n            \n            ## Vector Search Results (from Qdrant)\n            [Present search results]\n            \n            ## Compliance Analysis\n            [Analyze compliance of the control statement against the policy results]\n            \n            ## Identified Gaps & Recommendations\n            [List gaps and recommendations]\n            ",
+                            "stop_after_tool_call": false,
+                            "metrics": {},
+                            "created_at": 1762400642
+                        },
+                        {
+                            "role": "assistant",
+                            "content": "**NEW CONTROL COMPLIANCE REQUEST**\n\n### Step 1: Fetch Control Data (MANDATORY)\nFetching control data for CTRL-023 from MongoDB...\n\n```python\nfrom pymongo import MongoClient\n\ndef get_control_details_from_mongo(control_id):\n    # Connect to MongoDB\n    client = MongoClient('mongodb://localhost:27017/')\n    db = client['compliance_database']\n    controls_collection = db['controls']\n\n    # Find the control by ID\n    control = controls_collection.find_one({'controlID': control_id})\n\n    # Return control details\n    return control\n\ncontrol_data = get_control_details_from_mongo('CTRL-023')\n```\n\n### Step 2: Display Control Data\n#### Control Details (from MongoDB)\n```markdown\n## Control Details\n### Control ID: CTRL-023\n### Control Name: [Control Name from MongoDB]\n### Control Statement: [Control Statement from MongoDB]\n```\n```python\nprint(f'## Control Details (from MongoDB)')\nprint(f'### Control ID: {control_data[\"controlID\"]}')\nprint(f'### Control Name: {control_data[\"controlName\"]}')\nprint(f'### Control Statement: {control_data[\"controlStatement\"]}')\n```\n\n### Step 3: Vector Database Search\nUsing `semantic_search_policies` to search for matching policy documents in Qdrant with the control statement...\n\n```python\nfrom ansi.colortm import color\n\ndef semantic_search_policies(control_statement):\n    # Connect to Qdrant\n    import qdrant\n    connection = qdrant.qdrant.connect(\n        host='localhost',  # replace with your Qdrant host\n        port=6333,          # replace with your Qdrant port\n    )\n\n    # Search for similar policies using control statement as query\n    results = connection.search(query/control_statement, top=10)\n\n    # Return search results\n    return results\n\nsearch_results = semantic_search_policies(control_data[\"controlStatement\"])\n```\n\n### Step 4: Compliance Analysis\nAnalyzing the policy documents from the search...\n\n```markdown\n## Vector Search Results (from Qdrant)\n| Rank | Query | Document ID |\n| --- | --- | --- |\n| 1    | [Query 1] | [Doc 1 ID] |\n| 2    | [Query 2] | [Doc 2 ID] |\n```\n```python\nprint(f'## Vector Search Results (from Qdrant)')\nprint(f'| Rank | Query | Document ID |')\nfor i, result in enumerate(search_results):\n    print(f'| {i+1} | {color(result[\"query\"])} | {result[\"doc_id\"]} |')\n```\n\n### Step 5: Gap Analysis\nAnalyzing the search results against the control statement to determine compliance...\n\n```markdown\n## Compliance Analysis\nThe control statement `[control statement from MongoDB]` is fully compliant with the following policies:\n- [Policy 1 ID] from [Policy 1 Name]\n- [Policy 2 ID] from [Policy 2 Name]\nHowever, the control statement is partially compliant or non-compliant with the following policies:\n- [Non-compliant Policy ID] from [Non-compliant Policy Name]\n```\n```python\nprint(f'## Compliance Analysis')\nprint('The control statement is fully compliant with the following policies:')\nfor result in search_results:\n    if compare_queries(result[\"query\"], control_data[\"controlStatement\"]):\n        print(f'- [{result[\"doc_id\"]}] from [{result[\"label\"]}]')\nprint('However, the control statement is partially compliant or non-compliant with the following policies:')\nfor result in search_results:\n    if not compare_queries(result[\"query\"], control_data[\"controlStatement\"]):\n        print(f'- [{result[\"doc_id\"]}] from [{result[\"label\"]}]')\n\ndef compare_queries(query1, query2):\n    # Compare two queries (e.g., using similarity metrics)\n    # For simplicity, this example returns True for identical queries\n    return query1 == query2\n```\n\n### Step 6: Recommendations\nProviding actionable recommendations...\n\n```markdown\n## Identified Gaps & Recommendations\nBased on the compliance analysis, the following recommendations are provided to ensure [Control ID] compliance:\n\n- **Recommendation 1**: Implement/Enhance [compliance aspect name] to address non-compliance with [non-compliant policy ID].\n- **Recommendation 2**: Review and update [policy ID] to ensure it aligns with the latest [framework/standard].\n- **Recommendation 3**: Perform a thorough risk assessment to identify potential vulnerabilities and mitigate them.\n- **Recommendation 4**: Regularly monitor [control ID] for non-compliance and take corrective actions as needed.\n```\n```python\nprint(f'## Identified Gaps & Recommendations')\nrecommendations = [\n    {\n        'recommendation': 'Implement/Enhance [compliance aspect name] to address non-compliance with [non-compliant policy ID].',\n        'reason': 'Non-compliance with [non-compliant policy ID] may pose significant risks and penalties.'\n    },\n    {\n        'recommendation': 'Review and update [policy ID] to ensure it aligns with the latest [framework/standard].',\n        'reason': 'Failure to update [policy ID] may result in non-compliance and reputational damage.'\n    },\n    {\n        'recommendation': 'Perform a thorough risk assessment to identify potential vulnerabilities and mitigate them.',\n        'reason': 'Uncorrected vulnerabilities may lead to security breaches and data loss.'\n    },\n    {\n        'recommendation': 'Regularly monitor [control ID] for non-compliance and take corrective actions as needed.',\n        'reason': 'Timely detection and addressment of non-compliance is crucial for maintaining a robust compliance posture.'\n    }\n]\n\nfor recommendation in recommendations:\n    print(f'- **{recommendation[\"recommendation\"]}**')\n```\nNote: The example code above uses placeholder values and hypothetical compliance-related concepts. It's essential to replace these placeholders with actual values and adapt the code to suit the specific use case and compliance requirements.",
+                            "stop_after_tool_call": false,
+                            "metrics": {
+                                "time": 1.9226378329913132,
+                                "input_tokens": 585,
+                                "prompt_tokens": 585,
+                                "output_tokens": 1256,
+                                "completion_tokens": 1256,
+                                "total_tokens": 1841,
+                                "completion_time": 1.657447997,
+                                "prompt_time": 0.032697083,
+                                "queue_time": 0.054694307,
+                                "total_time": 1.69014508
+                            },
+                            "created_at": 1762400644
+                        }
+                    ],
+                    "metrics": {
+                        "time": [
+                            1.9226378329913132
+                        ],
+                        "input_tokens": [
+                            585
+                        ],
+                        "prompt_tokens": [
+                            585
+                        ],
+                        "output_tokens": [
+                            1256
+                        ],
+                        "completion_tokens": [
+                            1256
+                        ],
+                        "total_tokens": [
+                            1841
+                        ],
+                        "completion_time": [
+                            1.657447997
+                        ],
+                        "prompt_time": [
+                            0.032697083
+                        ],
+                        "queue_time": [
+                            0.054694307
+                        ],
+                        "total_time": [
+                            1.69014508
+                        ]
+                    },
+                    "model": "llama-3.1-8b-instant",
+                    "run_id": "dff79685-b91e-439b-b1be-86e5070dfaf7",
+                    "agent_id": "main_policy_agent",
+                    "session_id": "f115e693-ce2f-4e41-9c66-b993e4d32c5b",
+                    "created_at": 1762400636
+                }
+            }
+        ],
+        "messages": [
+            {
+                "role": "system",
+                "content": "You are an Enhanced Policy Interpretation Agent. You fetch control details \n            from MongoDB, then use that information to search for relevant compliance policies \n            in a Qdrant vector database to perform a gap analysis.\n\n## Instructions\n- **Workflow for Control ID:**\n- 1. **MUST** use `get_control_details_from_mongo` first to fetch the control's data.\n- 2. **MUST** display the `controlID`, `controlName`, and `controlStatement` from MongoDB.\n- 3. Use the fetched `controlStatement` as the query for `semantic_search_policies` to find matching policy documents in Qdrant.\n- 4. Analyze the search results against the `controlStatement` to determine compliance.\n- 5. Identify any gaps and provide recommendations.\n- **Workflow for General Query (No Control ID):**\n- 1. Use the user's query directly in `semantic_search_policies`.\n- 2. Analyze the results and provide a general answer.\n- **General Rules:**\n- Always search the vector database (`semantic_search_policies`) before providing analysis.\n- Format responses clearly with sections: Control Details, Vector Search Results, Compliance Analysis, and Recommendations.\n- Use markdown to format your answers.",
+                "stop_after_tool_call": false,
+                "metrics": {},
+                "created_at": 1762400642
+            },
+            {
+                "role": "user",
+                "content": "\n            **NEW CONTROL COMPLIANCE REQUEST**\n            \n            **Control ID**: CTRL-023\n            **User Query**: CTRL-023\n            **Target Frameworks**: All frameworks (combined search)\n            \n            **ANALYSIS STEPS:**\n            \n            1. **Fetch Control Data (MANDATORY)**: Use `get_control_details_from_mongo` to get the data for `CTRL-023`.\n            2. **Display Control Data**: **IMMEDIATELY** print the `controlID`, `controlName`, and `controlStatement` in a \"Control Details\" section.\n            3. **Vector Database Search**: Use the `controlStatement` you just fetched as the query for `semantic_search_policies`.\n            4. **Compliance Analysis**: Analyze the policy documents from the search. Is the `controlStatement` fully compliant with these policies?\n            5. **Gap Analysis**: Identify any compliance gaps and enhancement opportunities.\n            6. **Recommendations**: Provide actionable recommendations.\n            \n            **RESPONSE FORMAT:**\n            \n            ## Control Details (from MongoDB)\n            [Display Control ID, Name, and Statement]\n            \n            ## Vector Search Results (from Qdrant)\n            [Present search results]\n            \n            ## Compliance Analysis\n            [Analyze compliance of the control statement against the policy results]\n            \n            ## Identified Gaps & Recommendations\n            [List gaps and recommendations]\n            ",
+                "stop_after_tool_call": false,
+                "metrics": {},
+                "created_at": 1762400642
+            },
+            {
+                "role": "assistant",
+                "content": "**NEW CONTROL COMPLIANCE REQUEST**\n\n### Step 1: Fetch Control Data (MANDATORY)\nFetching control data for CTRL-023 from MongoDB...\n\n```python\nfrom pymongo import MongoClient\n\ndef get_control_details_from_mongo(control_id):\n    # Connect to MongoDB\n    client = MongoClient('mongodb://localhost:27017/')\n    db = client['compliance_database']\n    controls_collection = db['controls']\n\n    # Find the control by ID\n    control = controls_collection.find_one({'controlID': control_id})\n\n    # Return control details\n    return control\n\ncontrol_data = get_control_details_from_mongo('CTRL-023')\n```\n\n### Step 2: Display Control Data\n#### Control Details (from MongoDB)\n```markdown\n## Control Details\n### Control ID: CTRL-023\n### Control Name: [Control Name from MongoDB]\n### Control Statement: [Control Statement from MongoDB]\n```\n```python\nprint(f'## Control Details (from MongoDB)')\nprint(f'### Control ID: {control_data[\"controlID\"]}')\nprint(f'### Control Name: {control_data[\"controlName\"]}')\nprint(f'### Control Statement: {control_data[\"controlStatement\"]}')\n```\n\n### Step 3: Vector Database Search\nUsing `semantic_search_policies` to search for matching policy documents in Qdrant with the control statement...\n\n```python\nfrom ansi.colortm import color\n\ndef semantic_search_policies(control_statement):\n    # Connect to Qdrant\n    import qdrant\n    connection = qdrant.qdrant.connect(\n        host='localhost',  # replace with your Qdrant host\n        port=6333,          # replace with your Qdrant port\n    )\n\n    # Search for similar policies using control statement as query\n    results = connection.search(query/control_statement, top=10)\n\n    # Return search results\n    return results\n\nsearch_results = semantic_search_policies(control_data[\"controlStatement\"])\n```\n\n### Step 4: Compliance Analysis\nAnalyzing the policy documents from the search...\n\n```markdown\n## Vector Search Results (from Qdrant)\n| Rank | Query | Document ID |\n| --- | --- | --- |\n| 1    | [Query 1] | [Doc 1 ID] |\n| 2    | [Query 2] | [Doc 2 ID] |\n```\n```python\nprint(f'## Vector Search Results (from Qdrant)')\nprint(f'| Rank | Query | Document ID |')\nfor i, result in enumerate(search_results):\n    print(f'| {i+1} | {color(result[\"query\"])} | {result[\"doc_id\"]} |')\n```\n\n### Step 5: Gap Analysis\nAnalyzing the search results against the control statement to determine compliance...\n\n```markdown\n## Compliance Analysis\nThe control statement `[control statement from MongoDB]` is fully compliant with the following policies:\n- [Policy 1 ID] from [Policy 1 Name]\n- [Policy 2 ID] from [Policy 2 Name]\nHowever, the control statement is partially compliant or non-compliant with the following policies:\n- [Non-compliant Policy ID] from [Non-compliant Policy Name]\n```\n```python\nprint(f'## Compliance Analysis')\nprint('The control statement is fully compliant with the following policies:')\nfor result in search_results:\n    if compare_queries(result[\"query\"], control_data[\"controlStatement\"]):\n        print(f'- [{result[\"doc_id\"]}] from [{result[\"label\"]}]')\nprint('However, the control statement is partially compliant or non-compliant with the following policies:')\nfor result in search_results:\n    if not compare_queries(result[\"query\"], control_data[\"controlStatement\"]):\n        print(f'- [{result[\"doc_id\"]}] from [{result[\"label\"]}]')\n\ndef compare_queries(query1, query2):\n    # Compare two queries (e.g., using similarity metrics)\n    # For simplicity, this example returns True for identical queries\n    return query1 == query2\n```\n\n### Step 6: Recommendations\nProviding actionable recommendations...\n\n```markdown\n## Identified Gaps & Recommendations\nBased on the compliance analysis, the following recommendations are provided to ensure [Control ID] compliance:\n\n- **Recommendation 1**: Implement/Enhance [compliance aspect name] to address non-compliance with [non-compliant policy ID].\n- **Recommendation 2**: Review and update [policy ID] to ensure it aligns with the latest [framework/standard].\n- **Recommendation 3**: Perform a thorough risk assessment to identify potential vulnerabilities and mitigate them.\n- **Recommendation 4**: Regularly monitor [control ID] for non-compliance and take corrective actions as needed.\n```\n```python\nprint(f'## Identified Gaps & Recommendations')\nrecommendations = [\n    {\n        'recommendation': 'Implement/Enhance [compliance aspect name] to address non-compliance with [non-compliant policy ID].',\n        'reason': 'Non-compliance with [non-compliant policy ID] may pose significant risks and penalties.'\n    },\n    {\n        'recommendation': 'Review and update [policy ID] to ensure it aligns with the latest [framework/standard].',\n        'reason': 'Failure to update [policy ID] may result in non-compliance and reputational damage.'\n    },\n    {\n        'recommendation': 'Perform a thorough risk assessment to identify potential vulnerabilities and mitigate them.',\n        'reason': 'Uncorrected vulnerabilities may lead to security breaches and data loss.'\n    },\n    {\n        'recommendation': 'Regularly monitor [control ID] for non-compliance and take corrective actions as needed.',\n        'reason': 'Timely detection and addressment of non-compliance is crucial for maintaining a robust compliance posture.'\n    }\n]\n\nfor recommendation in recommendations:\n    print(f'- **{recommendation[\"recommendation\"]}**')\n```\nNote: The example code above uses placeholder values and hypothetical compliance-related concepts. It's essential to replace these placeholders with actual values and adapt the code to suit the specific use case and compliance requirements.",
+                "stop_after_tool_call": false,
+                "metrics": {
+                    "time": 1.9226378329913132,
+                    "input_tokens": 585,
+                    "prompt_tokens": 585,
+                    "output_tokens": 1256,
+                    "completion_tokens": 1256,
+                    "total_tokens": 1841,
+                    "completion_time": 1.657447997,
+                    "prompt_time": 0.032697083,
+                    "queue_time": 0.054694307,
+                    "total_time": 1.69014508
+                },
+                "created_at": 1762400644
+            }
+        ],
+        "update_system_message_on_change": false,
+        "create_session_summary": false,
+        "update_session_summary_after_run": true,
+        "create_user_memories": false,
+        "update_user_memories_after_run": true
+    },
+    "agent_data": {
+        "name": "Enhanced Policy Interpretation Agent",
+        "model": {
+            "id": "llama-3.1-8b-instant",
+            "name": "Groq",
+            "provider": "Groq",
+            "metrics": {
+                "response_times": [
+                    1.9226378329913132
+                ],
+                "input_tokens": 585,
+                "prompt_tokens": 585,
+                "output_tokens": 1256,
+                "completion_tokens": 1256,
+                "total_tokens": 1841,
+                "completion_time": 1.657447997,
+                "prompt_time": 0.032697083,
+                "queue_time": 0.054694307,
+                "total_time": 1.69014508
+            }
+        }
+    },
+    "user_data": null,
+    "session_data": {},
+    "created_at": null,
+    "updated_at": 1762400644
+}

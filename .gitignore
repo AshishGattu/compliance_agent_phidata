@@ -1,0 +1,32 @@
+# Virtual Environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Mac system files
+.DS_Storevenv/
+__pycache__/
+*.pyc
+.DS_Store
+venv/
+__pycache__/
+*.pyc
+venv/
+__pycache__/
+.DS_Store
+*.pyc
+.env
+# Python Virtual Environment
+venv/
+
+# Secrets file
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Mac system file
+.DS_Store

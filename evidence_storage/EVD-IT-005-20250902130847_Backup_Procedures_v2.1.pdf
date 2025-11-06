@@ -1,0 +1,10 @@
+BACKUP PROCEDURES v2.1
+
+Daily Backup Schedule:
+- 11:00 PM - Incremental backup
+- Weekly full backup: Sunday 2:00 AM
+- Monthly restoration test: First Monday
+
+Test Results:
+- December 2024: PASSED
+- November 2024: PASSED
